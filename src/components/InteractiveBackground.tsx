@@ -25,8 +25,8 @@ export const InteractiveBackground: React.FC = () => {
   const smoothX = useSpring(rawX, { stiffness: 90, damping: 24, mass: 0.6 });
   const smoothY = useSpring(rawY, { stiffness: 90, damping: 24, mass: 0.6 });
 
-  const lightGlow = useMotionTemplate`radial-gradient(620px circle at ${smoothX}px ${smoothY}px, rgba(17, 17, 17, 0.055), transparent 70%)`;
-  const darkGlow = useMotionTemplate`radial-gradient(620px circle at ${smoothX}px ${smoothY}px, rgba(255, 255, 255, 0.075), transparent 70%)`;
+  const lightGlow = useMotionTemplate`radial-gradient(640px circle at ${smoothX}px ${smoothY}px, rgba(17, 17, 17, 0.085), transparent 70%)`;
+  const darkGlow = useMotionTemplate`radial-gradient(640px circle at ${smoothX}px ${smoothY}px, rgba(255, 255, 255, 0.12), transparent 70%)`;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -86,8 +86,8 @@ export const InteractiveBackground: React.FC = () => {
 
           let x = baseX;
           let y = baseY;
-          let radius = 1.1;
-          let alpha = isDark ? 0.14 : 0.13;
+          let radius = 1.5;
+          let alpha = isDark ? 0.25 : 0.22;
           let intensity = 0;
 
           // Mouse magnetic displacement & highlight
@@ -98,11 +98,11 @@ export const InteractiveBackground: React.FC = () => {
 
             if (dist < INTERACTION_RADIUS && dist > 0.001) {
               const force = (1 - dist / INTERACTION_RADIUS) ** 2;
-              const push = force * 14;
+              const push = force * 16;
               x += (dx / dist) * push;
               y += (dy / dist) * push;
-              radius += force * 1.9;
-              alpha += force * (isDark ? 0.55 : 0.48);
+              radius += force * 2.2;
+              alpha += force * (isDark ? 0.65 : 0.58);
               intensity = force;
 
               if (dist < LINK_RADIUS) {
@@ -119,27 +119,27 @@ export const InteractiveBackground: React.FC = () => {
               const rDist = Math.hypot(rdx, rdy);
               const waveDiff = Math.abs(rDist - ripple.radius);
 
-              if (waveDiff < 48 && rDist > 0.001) {
-                const waveStrength = (1 - waveDiff / 48) * ripple.alpha;
-                x += (rdx / rDist) * waveStrength * 10;
-                y += (rdy / rDist) * waveStrength * 10;
-                radius += waveStrength * 1.8;
-                alpha += waveStrength * (isDark ? 0.5 : 0.42);
+              if (waveDiff < 52 && rDist > 0.001) {
+                const waveStrength = (1 - waveDiff / 52) * ripple.alpha;
+                x += (rdx / rDist) * waveStrength * 12;
+                y += (rdy / rDist) * waveStrength * 12;
+                radius += waveStrength * 2.2;
+                alpha += waveStrength * (isDark ? 0.6 : 0.52);
               }
             }
           }
 
           ctx.beginPath();
           ctx.arc(x, y, radius, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${baseRgb}, ${Math.min(alpha, 0.85)})`;
+          ctx.fillStyle = `rgba(${baseRgb}, ${Math.min(alpha, 0.92)})`;
           ctx.fill();
 
-          if (intensity > 0.25) {
+          if (intensity > 0.2) {
             ctx.beginPath();
             ctx.moveTo(x, y);
             ctx.lineTo(mouse.x, mouse.y);
-            ctx.strokeStyle = `rgba(${baseRgb}, ${intensity * (isDark ? 0.18 : 0.14)})`;
-            ctx.lineWidth = 0.75;
+            ctx.strokeStyle = `rgba(${baseRgb}, ${intensity * (isDark ? 0.26 : 0.2)})`;
+            ctx.lineWidth = 0.85;
             ctx.stroke();
           }
         }

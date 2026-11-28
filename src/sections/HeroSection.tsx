@@ -11,6 +11,7 @@ const easeOutExpo = [0.16, 1, 0.3, 1] as const;
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ ready = true }) => {
   const [imageError, setImageError] = useState(false);
+  const [imageLoaded, setImageLoaded] = useState(false);
 
   // Interactive 3D tilt & sheen for portrait card
   const rawRotateX = useMotionValue(0);
@@ -149,12 +150,23 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ ready = true }) => {
               className="pointer-events-none absolute inset-0 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
             />
             {!imageError ? (
-              <img
-                src="/images/profile.png"
-                alt={personalInfo.fullName}
-                onError={() => setImageError(true)}
-                className="w-full h-full object-cover grayscale contrast-110 hover:grayscale-0 transition-all duration-700 ease-out"
-              />
+              <>
+                {!imageLoaded && (
+                  <div className="absolute inset-0 bg-[#E5E5EA]/60 dark:bg-[#2C2C2E]/60 animate-pulse" />
+                )}
+                <img
+                  src="/images/profile.jpg"
+                  alt={personalInfo.fullName}
+                  loading="eager"
+                  decoding="async"
+                  fetchPriority="high"
+                  onLoad={() => setImageLoaded(true)}
+                  onError={() => setImageError(true)}
+                  className={`w-full h-full object-cover grayscale contrast-110 hover:grayscale-0 transition-all duration-700 ease-out ${
+                    imageLoaded ? 'opacity-100' : 'opacity-0'
+                  }`}
+                />
+              </>
             ) : (
               <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center text-[#86868B] dark:text-[#a1a1a6]">
                 <div className="w-20 h-20 rounded-full bg-white dark:bg-[#2C2C2E] border border-[#E5E5EA] dark:border-[#333336] flex items-center justify-center mb-4">
