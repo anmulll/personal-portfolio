@@ -10,7 +10,7 @@ export function useTheme() {
         return savedTheme;
       }
     }
-    return 'light';
+    return 'dark';
   });
 
   useEffect(() => {
