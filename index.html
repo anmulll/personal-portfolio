@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>An'amullah — UI/UX & Visual Design, Web Development</title>
+    <meta
+      name="description"
+      content="Personal creative portfolio of Muhammad An'amullah Abdusshabuur. Informatics Engineering student exploring the intersection of visual design, user experience, and web development."
+    />
+    <meta name="theme-color" content="#111111" />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('portfolio-theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#ffffff] text-[#111111] dark:bg-[#0a0a0a] dark:text-[#f5f5f7] antialiased selection:bg-[#111111] selection:text-white dark:selection:bg-white dark:selection:text-black">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
