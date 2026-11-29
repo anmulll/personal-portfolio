@@ -76,8 +76,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ ready = true }) => {
             }}
             className={`relative inline-block cursor-pointer transition-all duration-300 underline decoration-2 underline-offset-8 focus:outline-none ${
               orbitMode === 'design'
-                ? 'bg-gradient-to-r from-fuchsia-500 via-violet-500 to-amber-500 bg-clip-text text-transparent decoration-fuchsia-500/80 scale-[1.03]'
-                : 'decoration-[#111111]/25 dark:decoration-white/25 hover:decoration-fuchsia-500/70'
+                ? 'text-[#111111] dark:text-white decoration-[#111111] dark:decoration-white scale-[1.03]'
+                : 'decoration-[#111111]/25 dark:decoration-white/25 hover:decoration-[#111111]/70 dark:hover:decoration-white/70'
             }`}
           >
             Design
@@ -101,8 +101,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ ready = true }) => {
             }}
             className={`relative inline-block cursor-pointer transition-all duration-300 underline decoration-2 underline-offset-8 focus:outline-none ${
               orbitMode === 'code'
-                ? 'bg-gradient-to-r from-sky-500 via-cyan-400 to-emerald-400 bg-clip-text text-transparent decoration-cyan-400/80 scale-[1.03]'
-                : 'decoration-[#111111]/25 dark:decoration-white/25 hover:decoration-cyan-400/70'
+                ? 'text-[#111111] dark:text-white decoration-[#111111] dark:decoration-white scale-[1.03]'
+                : 'decoration-[#111111]/25 dark:decoration-white/25 hover:decoration-[#111111]/70 dark:hover:decoration-white/70'
             }`}
           >
             Code

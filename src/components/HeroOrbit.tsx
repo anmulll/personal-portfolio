@@ -200,7 +200,7 @@ const OrbitingIcon: React.FC<OrbitingIconProps> = ({
 
 export const HeroOrbit: React.FC<HeroOrbitProps> = ({ focusMode }) => {
   const shouldReduceMotion = useReducedMotion();
-  const [radii, setRadii] = useState({ inner: 165, outer: 270 });
+  const [radii, setRadii] = useState({ inner: 300, outer: 455 });
 
   const designAngle = useMotionValue(0);
   const codeAngle = useMotionValue(35);
@@ -211,11 +211,13 @@ export const HeroOrbit: React.FC<HeroOrbitProps> = ({ focusMode }) => {
   useEffect(() => {
     const updateRadii = () => {
       if (window.innerWidth < 480) {
-        setRadii({ inner: 118, outer: 168 });
+        setRadii({ inner: 155, outer: 235 });
       } else if (window.innerWidth < 768) {
-        setRadii({ inner: 165, outer: 245 });
+        setRadii({ inner: 215, outer: 325 });
+      } else if (window.innerWidth < 1024) {
+        setRadii({ inner: 265, outer: 400 });
       } else {
-        setRadii({ inner: 210, outer: 315 });
+        setRadii({ inner: 300, outer: 455 });
       }
     };
 
@@ -249,20 +251,14 @@ export const HeroOrbit: React.FC<HeroOrbitProps> = ({ focusMode }) => {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden -z-0"
     >
-      {/* Ambient center aura reacting to Design / Code hover */}
+      {/* Subtle monochrome center aura */}
       <motion.div
         animate={{
-          opacity: focusMode === 'idle' ? 0.15 : 0.4,
-          scale: focusMode === 'idle' ? 0.92 : 1.08
+          opacity: focusMode === 'idle' ? 0.14 : 0.28,
+          scale: focusMode === 'idle' ? 0.94 : 1.06
         }}
         transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-        className={`absolute w-[340px] h-[340px] sm:w-[540px] sm:h-[540px] rounded-full blur-3xl transition-colors duration-500 ${
-          isDesignActive
-            ? 'bg-gradient-to-tr from-fuchsia-500/25 via-violet-500/20 to-amber-400/20'
-            : isCodeActive
-              ? 'bg-gradient-to-tr from-sky-500/25 via-cyan-400/20 to-emerald-400/20'
-              : 'bg-gradient-to-tr from-black/[0.06] to-transparent dark:from-white/[0.06] dark:to-transparent'
-        }`}
+        className="absolute w-[420px] h-[420px] sm:w-[680px] sm:h-[680px] rounded-full blur-3xl bg-gradient-to-tr from-black/[0.06] via-transparent to-transparent dark:from-white/[0.07] dark:via-white/[0.03] dark:to-transparent"
       />
 
       {/* Orbit Ring Paths */}
@@ -278,10 +274,10 @@ export const HeroOrbit: React.FC<HeroOrbitProps> = ({ focusMode }) => {
           fill="none"
           className={`transition-all duration-500 ${
             isDesignActive
-              ? 'stroke-fuchsia-500/50 dark:stroke-fuchsia-400/60 stroke-[1.5]'
+              ? 'stroke-[#111111]/45 dark:stroke-white/50 stroke-[1.5]'
               : isCodeActive
-                ? 'stroke-black/[0.04] dark:stroke-white/[0.04] stroke-1'
-                : 'stroke-black/10 dark:stroke-white/10 stroke-1'
+                ? 'stroke-black/[0.05] dark:stroke-white/[0.05] stroke-1'
+                : 'stroke-black/15 dark:stroke-white/15 stroke-1'
           }`}
           strokeDasharray={isDesignActive ? '6 6' : undefined}
         />
@@ -294,10 +290,10 @@ export const HeroOrbit: React.FC<HeroOrbitProps> = ({ focusMode }) => {
           fill="none"
           className={`transition-all duration-500 ${
             isCodeActive
-              ? 'stroke-sky-500/50 dark:stroke-cyan-400/60 stroke-[1.5]'
+              ? 'stroke-[#111111]/45 dark:stroke-white/50 stroke-[1.5]'
               : isDesignActive
-                ? 'stroke-black/[0.04] dark:stroke-white/[0.04] stroke-1'
-                : 'stroke-black/10 dark:stroke-white/10 stroke-1'
+                ? 'stroke-black/[0.05] dark:stroke-white/[0.05] stroke-1'
+                : 'stroke-black/15 dark:stroke-white/15 stroke-1'
           }`}
           strokeDasharray={isCodeActive ? '6 6' : undefined}
         />
@@ -312,7 +308,7 @@ export const HeroOrbit: React.FC<HeroOrbitProps> = ({ focusMode }) => {
           radius={radii.inner}
           isHighlighted={isDesignActive}
           isDimmed={isCodeActive}
-          accentClass="bg-white/95 dark:bg-[#1D1D22]/95 border-fuchsia-500/50 dark:border-fuchsia-400/60 shadow-lg shadow-fuchsia-500/25"
+          accentClass="bg-white/95 dark:bg-[#1D1D1F]/95 border-[#111111]/45 dark:border-white/50 shadow-lg shadow-black/15 dark:shadow-white/15"
         />
       ))}
 
@@ -325,7 +321,7 @@ export const HeroOrbit: React.FC<HeroOrbitProps> = ({ focusMode }) => {
           radius={radii.outer}
           isHighlighted={isCodeActive}
           isDimmed={isDesignActive}
-          accentClass="bg-white/95 dark:bg-[#141A20]/95 border-sky-500/50 dark:border-cyan-400/60 shadow-lg shadow-cyan-500/25"
+          accentClass="bg-white/95 dark:bg-[#1D1D1F]/95 border-[#111111]/45 dark:border-white/50 shadow-lg shadow-black/15 dark:shadow-white/15"
         />
       ))}
     </div>
