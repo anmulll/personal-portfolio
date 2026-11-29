@@ -379,7 +379,7 @@ export const ExpertiseCard: React.FC<ExpertiseCardProps> = ({ expertise, index }
           setIsHovered(false);
           setHighlightedIdx(null);
         }}
-        className="relative isolate h-[312px] w-full max-w-[390px] cursor-pointer select-none outline-none [-webkit-tap-highlight-color:transparent] focus-visible:rounded-3xl focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-[#111111]/40 dark:focus-visible:outline-white/40 transition-transform duration-700 [transition-timing-function:cubic-bezier(0.2,0.8,0.2,1)]"
+        className="relative isolate h-[288px] w-full max-w-[390px] cursor-pointer select-none outline-none [-webkit-tap-highlight-color:transparent] focus-visible:rounded-3xl focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-[#111111]/40 dark:focus-visible:outline-white/40 transition-transform duration-700 [transition-timing-function:cubic-bezier(0.2,0.8,0.2,1)]"
         style={{
           zIndex: wide ? 10 : 1,
           transform: wide ? 'translateY(-6px) scale(1.02)' : 'none'
@@ -394,7 +394,7 @@ export const ExpertiseCard: React.FC<ExpertiseCardProps> = ({ expertise, index }
         {/* Back Plate */}
         <div
           ref={backRef}
-          className="absolute inset-x-0 bottom-0 top-[14px] bg-gradient-to-b from-black/[0.06] to-black/[0.015] dark:from-white/[0.05] dark:to-white/[0.01]"
+          className="absolute inset-x-0 bottom-0 top-[14px] z-0 bg-gradient-to-b from-black/[0.06] to-black/[0.015] dark:from-white/[0.035] dark:to-white/[0.008]"
           style={{
             clipPath: backPath ? `path('${backPath}')` : undefined
           }}
@@ -407,29 +407,29 @@ export const ExpertiseCard: React.FC<ExpertiseCardProps> = ({ expertise, index }
               <path
                 d={backPath}
                 fill="none"
-                className="stroke-black/10 dark:stroke-white/10"
+                className="stroke-black/10 dark:stroke-white/[0.08]"
                 strokeWidth="2"
               />
             )}
           </svg>
         </div>
 
-        {/* Fanned Icons Layer */}
+        {/* Fanned Icons Layer (no z-index on wrapper so individual icons can sit behind OR pop in front of the z-10 glass pocket) */}
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           {tiles.map((tile, i) => {
             const k = i - (total - 1) / 2;
             const gap = wide ? spread * 1.15 : spread;
-            const y = k * k * 8 - (wide ? 5 : 0);
-            const rot = k * rs * (wide ? 1.18 : 1);
+            const y = k * k * 9 - (wide ? 4 : 0);
+            const rot = k * rs * (wide ? 1.2 : 1);
             const isHighlighted = highlightedIdx === i;
             const isDimmed = highlightedIdx !== null && highlightedIdx !== i;
 
             return (
               <div
                 key={tile.label}
-                className="absolute left-1/2 top-[38px] -ml-[42px] h-[84px] w-[84px] sm:-ml-[45px] sm:h-[90px] sm:w-[90px] rounded-[22px] [backface-visibility:hidden] transition-[transform,opacity] duration-600 [transition-timing-function:cubic-bezier(0.2,0.8,0.2,1)]"
+                className="absolute left-1/2 top-[42px] -ml-[46px] h-[92px] w-[92px] sm:-ml-[49px] sm:h-[98px] sm:w-[98px] rounded-[24px] [backface-visibility:hidden] transition-[transform,opacity] duration-600 [transition-timing-function:cubic-bezier(0.2,0.8,0.2,1)]"
                 style={{
-                  zIndex: isHighlighted ? 5 : i + 1,
+                  zIndex: isHighlighted ? 20 : 1,
                   transform: `translate3d(${k * gap}px, ${y}px, 0) rotate(${rot}deg)`,
                   transitionDelay: wide ? `${i * 0.04}s` : `${0.08 + i * 0.04}s`
                 }}
@@ -451,9 +451,9 @@ export const ExpertiseCard: React.FC<ExpertiseCardProps> = ({ expertise, index }
                   }}
                   style={{
                     transform: isHighlighted
-                      ? `translateY(-24px) rotate(${-rot}deg) scale(1.1)`
+                      ? `translateY(-26px) rotate(${-rot}deg) scale(1.1)`
                       : isDimmed
-                        ? 'scale(0.95)'
+                        ? 'scale(0.96)'
                         : 'none',
                     filter: isDimmed ? 'saturate(0.75) brightness(0.85)' : 'none'
                   }}
@@ -463,7 +463,7 @@ export const ExpertiseCard: React.FC<ExpertiseCardProps> = ({ expertise, index }
                     style={{
                       background: tile.gradient,
                       boxShadow:
-                        '0 16px 34px rgba(0,0,0,0.42), 0 0 0 1px rgba(255,255,255,0.16)'
+                        '0 18px 40px rgba(0,0,0,0.52), 0 0 0 1px rgba(255,255,255,0.14)'
                     }}
                   >
                     {tile.renderIcon()}
@@ -471,7 +471,7 @@ export const ExpertiseCard: React.FC<ExpertiseCardProps> = ({ expertise, index }
 
                   {/* Floating Tile Label Pill */}
                   <span
-                    className="pointer-events-none absolute bottom-full left-1/2 mb-2 whitespace-nowrap rounded-full border border-white/15 bg-black/75 px-2.5 py-0.5 text-[11px] font-medium leading-4 text-white backdrop-blur-[8px] transition-[opacity,transform] duration-300"
+                    className="pointer-events-none absolute bottom-full left-1/2 mb-2.5 whitespace-nowrap rounded-full border border-white/15 bg-black/75 px-2.5 py-1 text-xs font-medium leading-4 text-white backdrop-blur-[8px] transition-[opacity,transform] duration-300"
                     style={{
                       opacity: isHighlighted ? 1 : 0,
                       transform: isHighlighted
@@ -487,10 +487,10 @@ export const ExpertiseCard: React.FC<ExpertiseCardProps> = ({ expertise, index }
           })}
         </div>
 
-        {/* Glass Front Pocket */}
+        {/* Glass Front Pocket (z-10: sits IN FRONT of tucked z-1 icons, BEHIND hovered z-20 icon) */}
         <div
           ref={frontRef}
-          className="absolute inset-x-0 bottom-0 h-[196px] overflow-hidden backdrop-blur-[18px] backdrop-saturate-150 transition-transform duration-600 [transition-timing-function:cubic-bezier(0.2,0.8,0.2,1)] bg-[linear-gradient(160deg,rgba(255,255,255,0.88),rgba(245,245,247,0.78)_60%)] dark:bg-[linear-gradient(160deg,rgba(255,255,255,0.09),rgba(255,255,255,0.015)_55%),linear-gradient(rgba(14,14,16,0.84),rgba(14,14,16,0.84))]"
+          className="absolute inset-x-0 bottom-0 z-10 h-[184px] overflow-hidden backdrop-blur-[18px] backdrop-saturate-150 transition-transform duration-600 [transition-timing-function:cubic-bezier(0.2,0.8,0.2,1)] bg-[linear-gradient(160deg,rgba(255,255,255,0.78),rgba(245,245,247,0.68)_60%)] dark:bg-[linear-gradient(160deg,rgba(255,255,255,0.09),rgba(255,255,255,0.015)_55%),linear-gradient(rgba(12,12,12,0.74),rgba(12,12,12,0.74))]"
           style={{
             clipPath: frontPath ? `path('${frontPath}')` : undefined,
             transform: wide ? 'translateY(6px)' : 'none'
@@ -502,7 +502,7 @@ export const ExpertiseCard: React.FC<ExpertiseCardProps> = ({ expertise, index }
           >
             <defs>
               <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="currentColor" stopOpacity="0.35" />
+                <stop offset="0" stopColor="currentColor" stopOpacity="0.38" />
                 <stop offset="0.35" stopColor="currentColor" stopOpacity="0.1" />
                 <stop offset="1" stopColor="currentColor" stopOpacity="0" />
               </linearGradient>
@@ -518,17 +518,12 @@ export const ExpertiseCard: React.FC<ExpertiseCardProps> = ({ expertise, index }
             )}
           </svg>
 
-          <div className="px-[18px] pt-[30px]">
-            <h3 className="m-0 text-lg font-semibold tracking-tight leading-6 text-[#111111] dark:text-white">
-              {expertise.title}
-            </h3>
-            <p className="mt-1 text-[11px] leading-relaxed text-[#86868B] dark:text-neutral-400 line-clamp-2">
-              {expertise.description}
-            </p>
-          </div>
+          <h3 className="m-0 px-[18px] pt-[34px] text-xl font-semibold tracking-tight leading-[26px] text-[#111111] dark:text-white">
+            {expertise.title}
+          </h3>
 
           {/* Skill Tags */}
-          <div className="mx-[18px] mt-3 flex flex-wrap gap-1.5 pr-16">
+          <div className="mx-[18px] mt-3.5 flex flex-wrap gap-1.5">
             {expertise.skills.slice(0, 6).map((skill) => {
               const isTagHighlighted =
                 highlightedIdx !== null &&
@@ -537,10 +532,10 @@ export const ExpertiseCard: React.FC<ExpertiseCardProps> = ({ expertise, index }
               return (
                 <span
                   key={skill}
-                  className={`h-5 whitespace-nowrap rounded-full border px-2 text-[10px] font-medium leading-[18px] backdrop-blur-[7px] transition-colors duration-200 ${
+                  className={`h-6 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[11px] font-medium leading-[18px] backdrop-blur-[7px] transition-colors duration-200 ${
                     isTagHighlighted
                       ? 'border-[#111111]/45 bg-[#111111]/10 text-[#111111] dark:border-white/45 dark:bg-white/15 dark:text-white'
-                      : 'border-black/10 bg-white/70 text-[#555558] dark:border-[#2c2c2e] dark:bg-[#242426]/75 dark:text-[#a1a1a6]'
+                      : 'border-black/10 bg-white/65 text-[#555558] dark:border-[#282828] dark:bg-[#242424]/70 dark:text-[#9f9f9f]'
                   }`}
                 >
                   {skill}
@@ -548,7 +543,7 @@ export const ExpertiseCard: React.FC<ExpertiseCardProps> = ({ expertise, index }
               );
             })}
             {expertise.skills.length > 6 && (
-              <span className="h-5 whitespace-nowrap rounded-full border border-black/10 bg-white/70 px-2 text-[10px] font-medium leading-[18px] text-[#86868B] dark:border-[#2c2c2e] dark:bg-[#242426]/75 dark:text-[#a1a1a6]">
+              <span className="h-6 whitespace-nowrap rounded-full border border-black/10 bg-white/65 px-2.5 py-0.5 text-[11px] font-medium leading-[18px] text-[#86868B] dark:border-[#282828] dark:bg-[#242424]/70 dark:text-[#9f9f9f]">
                 +{expertise.skills.length - 6}
               </span>
             )}
@@ -556,13 +551,13 @@ export const ExpertiseCard: React.FC<ExpertiseCardProps> = ({ expertise, index }
 
           {/* Mini Icon Pill at Bottom Right */}
           <span
-            className="absolute bottom-3 right-3 flex h-[30px] items-center gap-1 rounded-full border border-black/10 bg-white/80 px-1.5 backdrop-blur-md dark:border-white/10 dark:bg-black/55"
+            className="absolute bottom-3.5 right-3.5 flex h-[32px] items-center gap-1.5 rounded-full border border-black/10 bg-white/75 px-1.5 backdrop-blur-md dark:border-white/10 dark:bg-black/55"
             aria-hidden="true"
           >
             {tiles.map((tile) => (
               <span
                 key={tile.label}
-                className="block h-[20px] w-[20px] overflow-hidden rounded-[6px]"
+                className="block h-[22px] w-[22px] overflow-hidden rounded-[7px]"
               >
                 <span
                   className="grid h-full w-full place-items-center"
