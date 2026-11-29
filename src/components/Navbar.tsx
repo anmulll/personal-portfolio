@@ -38,17 +38,17 @@ interface DockItemConfig {
 function useDockBaseSize() {
   const [baseSize, setBaseSize] = useState(() => {
     if (typeof window === 'undefined') return 44;
-    if (window.innerWidth < 390) return 30;
-    if (window.innerWidth < 640) return 34;
+    if (window.innerWidth < 375) return 28;
+    if (window.innerWidth < 640) return 32;
     return 44;
   });
 
   useEffect(() => {
     const updateSize = () => {
-      if (window.innerWidth < 390) {
-        setBaseSize(30);
+      if (window.innerWidth < 375) {
+        setBaseSize(28);
       } else if (window.innerWidth < 640) {
-        setBaseSize(34);
+        setBaseSize(32);
       } else {
         setBaseSize(44);
       }

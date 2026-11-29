@@ -96,9 +96,9 @@ export const ContactSection: React.FC = () => {
             onClick={handleCopyEmail}
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full text-xs font-mono bg-[#F5F5F7] dark:bg-[#1D1D1F] border border-[#E5E5EA] dark:border-[#333336] text-[#86868B] dark:text-[#a1a1a6] hover:text-[#111111] dark:hover:text-[#f5f5f7] hover:border-[#111111]/30 dark:hover:border-white/30 transition-colors"
+            className="max-w-full inline-flex items-center gap-2 sm:gap-2.5 px-4 py-2 rounded-full text-xs font-mono bg-[#F5F5F7] dark:bg-[#1D1D1F] border border-[#E5E5EA] dark:border-[#333336] text-[#86868B] dark:text-[#a1a1a6] hover:text-[#111111] dark:hover:text-[#f5f5f7] hover:border-[#111111]/30 dark:hover:border-white/30 transition-colors"
           >
-            <span>{EMAIL_ADDRESS}</span>
+            <span className="truncate">{EMAIL_ADDRESS}</span>
             <span className="h-3.5 w-[1px] bg-[#E5E5EA] dark:bg-[#333336]" />
             <AnimatePresence mode="wait" initial={false}>
               {copied ? (

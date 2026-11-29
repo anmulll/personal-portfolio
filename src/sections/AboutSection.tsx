@@ -115,7 +115,7 @@ export const AboutSection: React.FC = () => {
 
           {/* Editorial Text Column (7 cols on desktop) */}
           <div className="lg:col-span-7">
-            <div className="space-y-5 text-base sm:text-lg text-[#111111]/85 dark:text-[#f5f5f7]/85 font-normal leading-relaxed text-justify sm:text-left">
+            <div className="space-y-4 sm:space-y-5 text-base sm:text-lg text-[#111111]/85 dark:text-[#f5f5f7]/85 font-normal leading-relaxed text-left">
               {personalInfo.biography.map((para, idx) => (
                 <p key={idx}>{para}</p>
               ))}

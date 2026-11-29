@@ -183,10 +183,10 @@ const OrbitingIcon: React.FC<OrbitingIconProps> = ({
         opacity: isDimmed ? 0.22 : isHighlighted ? 1 : 0.82
       }}
       transition={{ type: 'spring', stiffness: 280, damping: 22 }}
-      className="absolute left-1/2 top-1/2 -ml-5 -mt-5 sm:-ml-6 sm:-mt-6 w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center"
+      className="absolute left-1/2 top-1/2 -ml-[18px] -mt-[18px] sm:-ml-6 sm:-mt-6 w-9 h-9 sm:w-12 sm:h-12 flex items-center justify-center"
     >
       <div
-        className={`w-full h-full rounded-2xl flex items-center justify-center backdrop-blur-md border transition-all duration-300 ${
+        className={`w-full h-full rounded-xl sm:rounded-2xl flex items-center justify-center backdrop-blur-md border transition-all duration-300 ${
           isHighlighted
             ? `${accentClass} scale-105`
             : 'bg-white/75 dark:bg-[#161618]/80 border-black/10 dark:border-white/10 shadow-sm'
@@ -210,10 +210,12 @@ export const HeroOrbit: React.FC<HeroOrbitProps> = ({ focusMode }) => {
 
   useEffect(() => {
     const updateRadii = () => {
-      if (window.innerWidth < 480) {
-        setRadii({ inner: 155, outer: 235 });
+      if (window.innerWidth < 400) {
+        setRadii({ inner: 102, outer: 150 });
+      } else if (window.innerWidth < 480) {
+        setRadii({ inner: 114, outer: 166 });
       } else if (window.innerWidth < 768) {
-        setRadii({ inner: 215, outer: 325 });
+        setRadii({ inner: 175, outer: 255 });
       } else if (window.innerWidth < 1024) {
         setRadii({ inner: 265, outer: 400 });
       } else {

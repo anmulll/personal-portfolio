@@ -60,7 +60,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenModal }
 
       <div className="relative z-10">
         {/* Header tags */}
-        <div className="flex items-center justify-between gap-2 mb-4">
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mb-4">
           <span className="text-[11px] font-semibold tracking-wider uppercase text-[#86868B] dark:text-[#a1a1a6]">
             {project.category}
           </span>

@@ -427,7 +427,7 @@ export const ExpertiseCard: React.FC<ExpertiseCardProps> = ({ expertise, index }
             return (
               <div
                 key={tile.label}
-                className="absolute left-1/2 top-[42px] -ml-[46px] h-[92px] w-[92px] sm:-ml-[49px] sm:h-[98px] sm:w-[98px] rounded-[24px] [backface-visibility:hidden] transition-[transform,opacity] duration-600 [transition-timing-function:cubic-bezier(0.2,0.8,0.2,1)]"
+                className="absolute left-1/2 top-[46px] sm:top-[42px] -ml-[39px] h-[78px] w-[78px] sm:-ml-[49px] sm:h-[98px] sm:w-[98px] rounded-[20px] sm:rounded-[24px] [backface-visibility:hidden] transition-[transform,opacity] duration-600 [transition-timing-function:cubic-bezier(0.2,0.8,0.2,1)]"
                 style={{
                   zIndex: isHighlighted ? 20 : 1,
                   transform: `translate3d(${k * gap}px, ${y}px, 0) rotate(${rot}deg)`,
@@ -518,13 +518,13 @@ export const ExpertiseCard: React.FC<ExpertiseCardProps> = ({ expertise, index }
             )}
           </svg>
 
-          <h3 className="m-0 px-[18px] pt-[34px] text-xl font-semibold tracking-tight leading-[26px] text-[#111111] dark:text-white">
+          <h3 className="m-0 px-4 sm:px-[18px] pt-[30px] sm:pt-[34px] text-lg sm:text-xl font-semibold tracking-tight leading-[26px] text-[#111111] dark:text-white">
             {expertise.title}
           </h3>
 
           {/* Skill Tags */}
-          <div className="mx-[18px] mt-3.5 flex flex-wrap gap-1.5">
-            {expertise.skills.slice(0, 6).map((skill) => {
+          <div className="mx-4 sm:mx-[18px] mt-3 sm:mt-3.5 flex flex-wrap gap-1.5 max-h-[60px] overflow-hidden">
+            {expertise.skills.slice(0, 5).map((skill) => {
               const isTagHighlighted =
                 highlightedIdx !== null &&
                 tiles[highlightedIdx]?.matchTags.includes(skill);
@@ -542,9 +542,9 @@ export const ExpertiseCard: React.FC<ExpertiseCardProps> = ({ expertise, index }
                 </span>
               );
             })}
-            {expertise.skills.length > 6 && (
+            {expertise.skills.length > 5 && (
               <span className="h-6 whitespace-nowrap rounded-full border border-black/10 bg-white/65 px-2.5 py-0.5 text-[11px] font-medium leading-[18px] text-[#86868B] dark:border-[#282828] dark:bg-[#242424]/70 dark:text-[#9f9f9f]">
-                +{expertise.skills.length - 6}
+                +{expertise.skills.length - 5}
               </span>
             )}
           </div>

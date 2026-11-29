@@ -27,7 +27,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ ready = true }) => {
           initial={{ opacity: 0, y: 16 }}
           animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
           transition={{ duration: 0.55, delay: 0.15, ease: easeOutExpo }}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F5F5F7]/90 dark:bg-[#1D1D1F]/90 backdrop-blur-md border border-[#E5E5EA] dark:border-[#333336] text-xs text-[#86868B] dark:text-[#a1a1a6] mb-7"
+          className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 px-3.5 py-1.5 rounded-full bg-[#F5F5F7]/90 dark:bg-[#1D1D1F]/90 backdrop-blur-md border border-[#E5E5EA] dark:border-[#333336] text-[11px] sm:text-xs text-[#86868B] dark:text-[#a1a1a6] mb-6 sm:mb-7"
         >
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
           <span className="font-medium text-[#111111] dark:text-[#f5f5f7]">
@@ -55,7 +55,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ ready = true }) => {
           initial={{ opacity: 0, y: 22 }}
           animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }}
           transition={{ duration: 0.7, delay: 0.32, ease: easeOutExpo }}
-          className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-[#111111] dark:text-[#f5f5f7] leading-[1.08] mb-6"
+          className="text-3xl sm:text-6xl md:text-7xl font-bold tracking-tight text-[#111111] dark:text-[#f5f5f7] leading-[1.12] sm:leading-[1.08] mb-5 sm:mb-6"
         >
           Learning to Bridge{' '}
           <span
@@ -74,7 +74,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ ready = true }) => {
                 setOrbitMode((prev) => (prev === 'design' ? 'idle' : 'design'));
               }
             }}
-            className={`relative inline-block cursor-pointer transition-all duration-300 underline decoration-2 underline-offset-8 focus:outline-none ${
+            className={`relative inline-block cursor-pointer transition-all duration-300 underline decoration-2 underline-offset-4 sm:underline-offset-8 focus:outline-none ${
               orbitMode === 'design'
                 ? 'text-[#111111] dark:text-white decoration-[#111111] dark:decoration-white scale-[1.03]'
                 : 'decoration-[#111111]/25 dark:decoration-white/25 hover:decoration-[#111111]/70 dark:hover:decoration-white/70'
@@ -99,7 +99,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ ready = true }) => {
                 setOrbitMode((prev) => (prev === 'code' ? 'idle' : 'code'));
               }
             }}
-            className={`relative inline-block cursor-pointer transition-all duration-300 underline decoration-2 underline-offset-8 focus:outline-none ${
+            className={`relative inline-block cursor-pointer transition-all duration-300 underline decoration-2 underline-offset-4 sm:underline-offset-8 focus:outline-none ${
               orbitMode === 'code'
                 ? 'text-[#111111] dark:text-white decoration-[#111111] dark:decoration-white scale-[1.03]'
                 : 'decoration-[#111111]/25 dark:decoration-white/25 hover:decoration-[#111111]/70 dark:hover:decoration-white/70'
