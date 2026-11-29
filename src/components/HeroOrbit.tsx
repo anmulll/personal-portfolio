@@ -10,8 +10,9 @@ import {
 
 export type OrbitFocusMode = 'idle' | 'design' | 'code';
 
-interface HeroOrbitProps {
+export interface HeroOrbitProps {
   focusMode: OrbitFocusMode;
+  variant?: 'mobile' | 'desktop';
 }
 
 interface OrbitNode {
@@ -198,9 +199,15 @@ const OrbitingIcon: React.FC<OrbitingIconProps> = ({
   );
 };
 
-export const HeroOrbit: React.FC<HeroOrbitProps> = ({ focusMode }) => {
+export const HeroOrbit: React.FC<HeroOrbitProps> = ({
+  focusMode,
+  variant = 'desktop'
+}) => {
   const shouldReduceMotion = useReducedMotion();
-  const [radii, setRadii] = useState({ inner: 300, outer: 455 });
+  const isMobileVariant = variant === 'mobile';
+  const [radii, setRadii] = useState(
+    isMobileVariant ? { inner: 54, outer: 94 } : { inner: 300, outer: 455 }
+  );
 
   const designAngle = useMotionValue(0);
   const codeAngle = useMotionValue(35);
@@ -209,13 +216,14 @@ export const HeroOrbit: React.FC<HeroOrbitProps> = ({ focusMode }) => {
   const codeSpeedRef = useRef(-10); // deg/sec (reverse)
 
   useEffect(() => {
+    if (isMobileVariant) {
+      setRadii({ inner: 54, outer: 94 });
+      return;
+    }
+
     const updateRadii = () => {
-      if (window.innerWidth < 400) {
-        setRadii({ inner: 102, outer: 150 });
-      } else if (window.innerWidth < 480) {
-        setRadii({ inner: 114, outer: 166 });
-      } else if (window.innerWidth < 768) {
-        setRadii({ inner: 175, outer: 255 });
+      if (window.innerWidth < 768) {
+        setRadii({ inner: 185, outer: 270 });
       } else if (window.innerWidth < 1024) {
         setRadii({ inner: 265, outer: 400 });
       } else {
@@ -226,7 +234,7 @@ export const HeroOrbit: React.FC<HeroOrbitProps> = ({ focusMode }) => {
     updateRadii();
     window.addEventListener('resize', updateRadii, { passive: true });
     return () => window.removeEventListener('resize', updateRadii);
-  }, []);
+  }, [isMobileVariant]);
 
   useAnimationFrame((_, delta) => {
     if (shouldReduceMotion) return;
@@ -251,8 +259,20 @@ export const HeroOrbit: React.FC<HeroOrbitProps> = ({ focusMode }) => {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden -z-0"
+      className={
+        isMobileVariant
+          ? 'pointer-events-none relative mx-auto flex h-[224px] w-full max-w-[320px] items-center justify-center overflow-visible'
+          : 'pointer-events-none absolute inset-0 hidden sm:flex items-center justify-center overflow-hidden -z-0'
+      }
     >
+      {/* Center emblem for mobile orbit stage */}
+      {isMobileVariant && (
+        <div className="relative z-10 flex items-center justify-center w-11 h-11 rounded-full bg-white/90 dark:bg-[#161618]/90 border border-black/10 dark:border-white/15 shadow-sm backdrop-blur-md">
+          <span className="text-[11px] font-semibold tracking-tight text-[#111111] dark:text-white">
+            {isDesignActive ? 'UI' : isCodeActive ? '</>' : 'N.'}
+          </span>
+        </div>
+      )}
       {/* Subtle monochrome center aura */}
       <motion.div
         animate={{

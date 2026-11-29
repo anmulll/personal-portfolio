@@ -16,12 +16,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ ready = true }) => {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col justify-between pt-16 pb-24 sm:py-24 overflow-hidden"
+      className="relative min-h-screen flex flex-col justify-between pt-8 pb-28 sm:py-24 overflow-hidden"
     >
-      {/* Interactive Orbiting Circles (Design inner ring, Code outer ring) */}
-      <HeroOrbit focusMode={orbitMode} />
+      {/* Desktop/Tablet Full-Section Orbiting Circles */}
+      <HeroOrbit focusMode={orbitMode} variant="desktop" />
 
       <div className="relative z-10 my-auto flex flex-col items-center text-center max-w-3xl mx-auto px-4 sm:px-6">
+        {/* Mobile Dedicated Orbit Stage (no overlap with text) */}
+        <div className="sm:hidden w-full mb-4">
+          <HeroOrbit focusMode={orbitMode} variant="mobile" />
+        </div>
+
         {/* Location & Status pill */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -124,27 +129,27 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ ready = true }) => {
           initial={{ opacity: 0, y: 16 }}
           animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
           transition={{ duration: 0.6, delay: 0.52, ease: easeOutExpo }}
-          className="flex flex-wrap items-center justify-center gap-3 w-full sm:w-auto"
+          className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 w-full sm:w-auto"
         >
           <motion.a
             href="#works"
             whileHover={{ scale: 1.03, y: -1 }}
             whileTap={{ scale: 0.97 }}
             transition={{ type: 'spring', stiffness: 420, damping: 24 }}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#111111] text-white dark:bg-[#f5f5f7] dark:text-[#111111] text-sm font-medium hover:opacity-90 transition-opacity shadow-sm"
+            className="inline-flex items-center justify-center gap-2 px-5 py-3 sm:px-7 sm:py-3.5 rounded-full bg-[#111111] text-white dark:bg-[#f5f5f7] dark:text-[#111111] text-xs sm:text-sm font-medium hover:opacity-90 transition-opacity shadow-sm"
           >
             <span>Explore My Work</span>
-            <ArrowDown className="w-4 h-4" />
+            <ArrowDown className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </motion.a>
           <motion.a
             href="#about"
             whileHover={{ scale: 1.03, y: -1 }}
             whileTap={{ scale: 0.97 }}
             transition={{ type: 'spring', stiffness: 420, damping: 24 }}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white/75 dark:bg-[#1D1D1F]/80 backdrop-blur-md text-[#111111] dark:text-[#f5f5f7] border border-[#E5E5EA] dark:border-[#333336] text-sm font-medium hover:bg-[#F5F5F7] dark:hover:bg-[#2C2C2E] transition-colors"
+            className="inline-flex items-center justify-center gap-2 px-5 py-3 sm:px-7 sm:py-3.5 rounded-full bg-white/75 dark:bg-[#1D1D1F]/80 backdrop-blur-md text-[#111111] dark:text-[#f5f5f7] border border-[#E5E5EA] dark:border-[#333336] text-xs sm:text-sm font-medium hover:bg-[#F5F5F7] dark:hover:bg-[#2C2C2E] transition-colors"
           >
             <span>About Me</span>
-            <ArrowUpRight className="w-4 h-4" />
+            <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </motion.a>
         </motion.div>
       </div>

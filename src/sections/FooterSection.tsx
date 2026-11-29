@@ -94,31 +94,31 @@ const CURRENT_YEAR = new Date().getFullYear();
 
 export const FooterSection: React.FC = () => {
   return (
-    <div className="relative z-10 w-full px-3 sm:px-6">
-      <footer className="relative w-full max-w-6xl mx-auto flex flex-col items-center justify-center rounded-t-[2rem] md:rounded-t-[3rem] border-t border-black/10 dark:border-white/10 bg-[radial-gradient(35%_128px_at_50%_0%,rgba(17,17,17,0.06),transparent)] dark:bg-[radial-gradient(35%_128px_at_50%_0%,rgba(255,255,255,0.08),transparent)] px-6 pt-12 pb-28 sm:pb-32 lg:pt-16">
+    <div className="relative z-10 w-full px-3 sm:px-6 mt-6 sm:mt-10">
+      <footer className="relative w-full max-w-6xl mx-auto flex flex-col items-center justify-center rounded-t-[2rem] md:rounded-t-[3rem] border-t border-black/10 dark:border-white/10 bg-[radial-gradient(35%_128px_at_50%_0%,rgba(17,17,17,0.06),transparent)] dark:bg-[radial-gradient(35%_128px_at_50%_0%,rgba(255,255,255,0.08),transparent)] px-5 sm:px-6 pt-10 sm:pt-12 pb-36 sm:pb-32 lg:pt-16">
         {/* Top subtle glowing hairline */}
         <div
           aria-hidden="true"
           className="bg-[#111111]/20 dark:bg-white/25 absolute top-0 right-1/2 left-1/2 h-px w-1/3 -translate-x-1/2 -translate-y-1/2 rounded-full blur"
         />
 
-        <div className="grid w-full gap-8 xl:grid-cols-3 xl:gap-8">
+        <div className="grid w-full gap-6 sm:gap-8 xl:grid-cols-3 xl:gap-8">
           {/* Brand Column */}
-          <AnimatedContainer delay={0.1} className="space-y-4">
+          <AnimatedContainer delay={0.1} className="space-y-3">
             <div className="flex items-center gap-2.5 text-[#111111] dark:text-[#f5f5f7]">
-              <Frame className="size-7" strokeWidth={2.2} />
-              <span className="text-lg font-semibold tracking-tight">Namss</span>
+              <Frame className="size-6 sm:size-7" strokeWidth={2.2} />
+              <span className="text-base sm:text-lg font-semibold tracking-tight">Namss</span>
             </div>
             <p className="text-xs text-[#86868B] dark:text-[#a1a1a6] max-w-xs leading-relaxed">
               {personalInfo.primaryTagline} Based in {personalInfo.location}.
             </p>
-            <p className="text-[#86868B] dark:text-[#a1a1a6] pt-2 text-xs">
+            <p className="text-[#86868B] dark:text-[#a1a1a6] pt-1 text-xs">
               © {CURRENT_YEAR} {personalInfo.displayName}. All rights reserved.
             </p>
           </AnimatedContainer>
 
           {/* Links Columns */}
-          <div className="mt-6 grid grid-cols-2 gap-8 md:grid-cols-4 xl:col-span-2 xl:mt-0">
+          <div className="mt-2 sm:mt-4 grid grid-cols-2 gap-x-6 gap-y-7 md:grid-cols-4 xl:col-span-2 xl:mt-0">
             {footerColumns.map((col) => (
               <AnimatedContainer key={col.title} delay={col.delay}>
                 <div className="mb-4 md:mb-0">
