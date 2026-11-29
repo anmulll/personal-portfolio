@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowDown, ArrowUpRight, MapPin } from 'lucide-react';
+import { HeroOrbit, type OrbitFocusMode } from '../components/HeroOrbit';
 import { personalInfo } from '../data/portfolio';
 
 interface HeroSectionProps {
@@ -10,18 +11,23 @@ interface HeroSectionProps {
 const easeOutExpo = [0.16, 1, 0.3, 1] as const;
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ ready = true }) => {
+  const [orbitMode, setOrbitMode] = useState<OrbitFocusMode>('idle');
+
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col justify-between pt-16 pb-24 sm:py-24 max-w-5xl mx-auto px-4 sm:px-6"
+      className="relative min-h-screen flex flex-col justify-between pt-16 pb-24 sm:py-24 overflow-hidden"
     >
-      <div className="my-auto flex flex-col items-center text-center max-w-3xl mx-auto">
+      {/* Interactive Orbiting Circles (Design inner ring, Code outer ring) */}
+      <HeroOrbit focusMode={orbitMode} />
+
+      <div className="relative z-10 my-auto flex flex-col items-center text-center max-w-3xl mx-auto px-4 sm:px-6">
         {/* Location & Status pill */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
           transition={{ duration: 0.55, delay: 0.15, ease: easeOutExpo }}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F5F5F7] dark:bg-[#1D1D1F] border border-[#E5E5EA] dark:border-[#333336] text-xs text-[#86868B] dark:text-[#a1a1a6] mb-7"
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F5F5F7]/90 dark:bg-[#1D1D1F]/90 backdrop-blur-md border border-[#E5E5EA] dark:border-[#333336] text-xs text-[#86868B] dark:text-[#a1a1a6] mb-7"
         >
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
           <span className="font-medium text-[#111111] dark:text-[#f5f5f7]">
@@ -44,14 +50,63 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ ready = true }) => {
           {personalInfo.specialization}
         </motion.p>
 
-        {/* Hero Headline */}
+        {/* Interactive Hero Headline */}
         <motion.h1
           initial={{ opacity: 0, y: 22 }}
           animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }}
           transition={{ duration: 0.7, delay: 0.32, ease: easeOutExpo }}
-          className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-[#111111] dark:text-[#f5f5f7] leading-[1.06] mb-6"
+          className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-[#111111] dark:text-[#f5f5f7] leading-[1.08] mb-6"
         >
-          {personalInfo.heroHeadline}
+          Learning to Bridge{' '}
+          <span
+            role="button"
+            tabIndex={0}
+            onMouseEnter={() => setOrbitMode('design')}
+            onMouseLeave={() => setOrbitMode('idle')}
+            onFocus={() => setOrbitMode('design')}
+            onBlur={() => setOrbitMode('idle')}
+            onClick={() =>
+              setOrbitMode((prev) => (prev === 'design' ? 'idle' : 'design'))
+            }
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setOrbitMode((prev) => (prev === 'design' ? 'idle' : 'design'));
+              }
+            }}
+            className={`relative inline-block cursor-pointer transition-all duration-300 underline decoration-2 underline-offset-8 focus:outline-none ${
+              orbitMode === 'design'
+                ? 'bg-gradient-to-r from-fuchsia-500 via-violet-500 to-amber-500 bg-clip-text text-transparent decoration-fuchsia-500/80 scale-[1.03]'
+                : 'decoration-[#111111]/25 dark:decoration-white/25 hover:decoration-fuchsia-500/70'
+            }`}
+          >
+            Design
+          </span>{' '}
+          and{' '}
+          <span
+            role="button"
+            tabIndex={0}
+            onMouseEnter={() => setOrbitMode('code')}
+            onMouseLeave={() => setOrbitMode('idle')}
+            onFocus={() => setOrbitMode('code')}
+            onBlur={() => setOrbitMode('idle')}
+            onClick={() =>
+              setOrbitMode((prev) => (prev === 'code' ? 'idle' : 'code'))
+            }
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setOrbitMode((prev) => (prev === 'code' ? 'idle' : 'code'));
+              }
+            }}
+            className={`relative inline-block cursor-pointer transition-all duration-300 underline decoration-2 underline-offset-8 focus:outline-none ${
+              orbitMode === 'code'
+                ? 'bg-gradient-to-r from-sky-500 via-cyan-400 to-emerald-400 bg-clip-text text-transparent decoration-cyan-400/80 scale-[1.03]'
+                : 'decoration-[#111111]/25 dark:decoration-white/25 hover:decoration-cyan-400/70'
+            }`}
+          >
+            Code
+          </span>
         </motion.h1>
 
         {/* Supporting Statement */}
@@ -86,7 +141,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ ready = true }) => {
             whileHover={{ scale: 1.03, y: -1 }}
             whileTap={{ scale: 0.97 }}
             transition={{ type: 'spring', stiffness: 420, damping: 24 }}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-transparent text-[#111111] dark:text-[#f5f5f7] border border-[#E5E5EA] dark:border-[#333336] text-sm font-medium hover:bg-[#F5F5F7] dark:hover:bg-[#1D1D1F] transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white/75 dark:bg-[#1D1D1F]/80 backdrop-blur-md text-[#111111] dark:text-[#f5f5f7] border border-[#E5E5EA] dark:border-[#333336] text-sm font-medium hover:bg-[#F5F5F7] dark:hover:bg-[#2C2C2E] transition-colors"
           >
             <span>About Me</span>
             <ArrowUpRight className="w-4 h-4" />
@@ -99,7 +154,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ ready = true }) => {
         initial={{ opacity: 0 }}
         animate={ready ? { opacity: 1 } : { opacity: 0 }}
         transition={{ duration: 0.6, delay: 0.7 }}
-        className="hidden sm:flex items-center justify-center pt-8"
+        className="relative z-10 hidden sm:flex items-center justify-center pt-8"
       >
         <a
           href="#about"
