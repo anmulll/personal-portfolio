@@ -216,10 +216,7 @@ export const HeroOrbit: React.FC<HeroOrbitProps> = ({
   const codeSpeedRef = useRef(-10); // deg/sec (reverse)
 
   useEffect(() => {
-    if (isMobileVariant) {
-      setRadii({ inner: 54, outer: 94 });
-      return;
-    }
+    if (isMobileVariant) return;
 
     const updateRadii = () => {
       if (window.innerWidth < 768) {
