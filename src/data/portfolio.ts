@@ -52,7 +52,7 @@ export const personalInfo = {
   roleTitle: "Informatics Engineering Student",
   specialization: "UI/UX & Graphic Design · Web Development",
   primaryTagline: "Design-minded. Technology-driven.",
-  heroHeadline: "Designing thoughtful digital experiences.",
+  heroHeadline: "Learning to Bridge Design and Code",
   heroSupportingText:
     "I'm an Informatics Engineering student exploring the intersection of visual design, user experience, and web development.",
   location: "Makassar, Indonesia",
