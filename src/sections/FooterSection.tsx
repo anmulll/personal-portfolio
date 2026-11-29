@@ -90,9 +90,9 @@ const footerColumns = [
   }
 ];
 
-export const FooterSection: React.FC = () => {
-  const currentYear = new Date().getFullYear();
+const CURRENT_YEAR = new Date().getFullYear();
 
+export const FooterSection: React.FC = () => {
   return (
     <div className="relative z-10 w-full px-3 sm:px-6">
       <footer className="relative w-full max-w-6xl mx-auto flex flex-col items-center justify-center rounded-t-[2rem] md:rounded-t-[3rem] border-t border-black/10 dark:border-white/10 bg-[radial-gradient(35%_128px_at_50%_0%,rgba(17,17,17,0.06),transparent)] dark:bg-[radial-gradient(35%_128px_at_50%_0%,rgba(255,255,255,0.08),transparent)] px-6 pt-12 pb-28 sm:pb-32 lg:pt-16">
@@ -113,7 +113,7 @@ export const FooterSection: React.FC = () => {
               {personalInfo.primaryTagline} Based in {personalInfo.location}.
             </p>
             <p className="text-[#86868B] dark:text-[#a1a1a6] pt-2 text-xs">
-              © {currentYear} {personalInfo.displayName}. All rights reserved.
+              © {CURRENT_YEAR} {personalInfo.displayName}. All rights reserved.
             </p>
           </AnimatedContainer>
 
