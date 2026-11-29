@@ -19,7 +19,7 @@ export const ExpertiseSection: React.FC = () => {
         />
 
         {/* 3 Columns on desktop, 1 on mobile */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
           {expertiseCategories.map((expertise, idx) => (
             <ExpertiseCard key={expertise.categoryKey} expertise={expertise} index={idx} />
           ))}
