@@ -1,446 +1,175 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
+import { motion } from 'motion/react';
+import { Frame, Mail, ArrowUpRight } from 'lucide-react';
 import { contactLinks, personalInfo } from '../data/portfolio';
 
-function hwfHex(hex: string): [number, number, number] | null {
-  const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec((hex || '').trim());
-  if (!m) return null;
-  const h =
-    m[1].length === 3
-      ? m[1]
-          .split('')
-          .map((c) => c + c)
-          .join('')
-      : m[1];
-  return [
-    parseInt(h.slice(0, 2), 16),
-    parseInt(h.slice(2, 4), 16),
-    parseInt(h.slice(4, 6), 16)
-  ];
+interface AnimatedContainerProps {
+  delay?: number;
+  className?: string;
+  children: React.ReactNode;
 }
 
-function hwfRadius(coverage: number, gap: number) {
-  const c = coverage < 0 ? 0 : coverage > 1 ? 1 : coverage;
-  return Math.sqrt(c) * gap * 0.56;
-}
+const AnimatedContainer: React.FC<AnimatedContainerProps> = ({
+  delay = 0.1,
+  className = '',
+  children
+}) => {
+  return (
+    <motion.div
+      initial={{ opacity: 0, filter: 'blur(4px)', y: -8 }}
+      whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.8, delay, ease: 'easeOut' }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+};
 
-function hwfStep(
-  x: number,
-  y: number,
-  vx: number,
-  vy: number,
-  hx: number,
-  hy: number,
-  px: number,
-  py: number,
-  r: number
-): [number, number, number, number] {
-  const dx = x - px;
-  const dy = y - py;
-  const d2 = dx * dx + dy * dy;
-  if (r > 0 && d2 < r * r) {
-    const d = Math.sqrt(d2) + 0.001;
-    const f = (1 - d / r) * 2.6;
-    vx += (dx / d) * f;
-    vy += (dy / d) * f;
+const renderSocialIcon = (iconName: string) => {
+  switch (iconName) {
+    case 'Mail':
+      return <Mail className="me-1.5 size-4 shrink-0" strokeWidth={2.2} />;
+    case 'Linkedin':
+      return (
+        <svg
+          className="me-1.5 size-4 shrink-0 fill-current"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.6 1.6 0 0 0-1.6 1.6 1.6 1.6 0 0 0 1.6 1.6 1.6 1.6 0 0 0 1.6-1.6 1.6 1.6 0 0 0-1.6-1.6Z" />
+        </svg>
+      );
+    case 'Github':
+    default:
+      return (
+        <svg
+          className="me-1.5 size-4 shrink-0 fill-current"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path
+            fillRule="evenodd"
+            clipRule="evenodd"
+            d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+          />
+        </svg>
+      );
   }
-  vx = (vx + (hx - x) * 0.05) * 0.84;
-  vy = (vy + (hy - y) * 0.05) * 0.84;
-  return [x + vx, y + vy, vx, vy];
-}
+};
 
-function hwfWarmth(x: number, y: number, hx: number, hy: number, span: number) {
-  const d = Math.hypot(x - hx, y - hy);
-  return span > 0 ? Math.min(1, d / span) : 0;
-}
-
-function hwfFitSize(measured: number, width: number) {
-  return measured > 0 ? (width / measured) * 100 : 0;
-}
+const footerColumns = [
+  {
+    title: 'Navigation',
+    delay: 0.1,
+    links: [
+      { label: 'Home', href: '#hero' },
+      { label: 'About', href: '#about' },
+      { label: 'Works', href: '#works' },
+      { label: 'Expertise', href: '#expertise' }
+    ]
+  },
+  {
+    title: 'Background',
+    delay: 0.2,
+    links: [
+      { label: 'Journey', href: '#journey' },
+      { label: 'Education', href: '#education' },
+      { label: 'Contact', href: '#contact' }
+    ]
+  },
+  {
+    title: 'Specialties',
+    delay: 0.3,
+    links: [
+      { label: 'UI/UX Design', href: '#expertise' },
+      { label: 'Visual Design', href: '#expertise' },
+      { label: 'Web Development', href: '#expertise' }
+    ]
+  }
+];
 
 export const FooterSection: React.FC = () => {
-  const rootRef = useRef<HTMLElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    const root = rootRef.current;
-    const canvas = canvasRef.current;
-    if (!root || !canvas) return;
-
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    const opts = {
-      wordmark: 'namss',
-      warm: '#e9762b',
-      dotGap: 6,
-      radius: 82,
-      crop: 0.2,
-      grain: 0.5,
-      interactive: true,
-      fontFamily: "'Inter Variable', Inter, -apple-system, sans-serif",
-      fontWeight: 800
-    };
-
-    const getPalette = () => {
-      const isDark = document.documentElement.classList.contains('dark');
-      const background = isDark ? '#0c0c0b' : '#f5f5f7';
-      const inkHex = isDark ? '#e9e4da' : '#141414';
-      const ink = hwfHex(inkHex) || [233, 228, 218];
-      const warm = hwfHex(opts.warm) || [233, 118, 43];
-      return { background, inkHex, ink, warm };
-    };
-
-    let palette = getPalette();
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let w = 0;
-    let h = 0;
-    let dpr = 1;
-    let px = -1e5;
-    let py = -1e5;
-    let raf = 0;
-    let visible = true;
-    let awake = true;
-    let ring = { x: 0, y: 0, t: -1 };
-    let dots = new Float32Array(0);
-    let count = 0;
-    let grainTile: HTMLCanvasElement | null = null;
-
-    const layout = () => {
-      const rect = root.getBoundingClientRect();
-      w = Math.max(1, Math.round(rect.width));
-      h = Math.max(1, Math.round(rect.height));
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-
-      const mask = document.createElement('canvas');
-      mask.width = w;
-      mask.height = h;
-      const m = mask.getContext('2d', { willReadFrequently: true });
-      if (!m) return;
-
-      const face = `${opts.fontWeight} 100px ${opts.fontFamily}`;
-      m.font = face;
-      const word = opts.wordmark || ' ';
-      const fit = hwfFitSize(m.measureText(word).width, w * 1.02);
-      m.font = `${opts.fontWeight} ${fit}px ${opts.fontFamily}`;
-      const box = m.measureText(word);
-      const cap = box.actualBoundingBoxAscent || fit * 0.72;
-      const c = Math.max(0, Math.min(0.6, opts.crop));
-      m.fillStyle = '#000';
-      m.textBaseline = 'alphabetic';
-      m.fillText(word, (w - box.width) / 2, h + cap * c);
-      const img = m.getImageData(0, 0, w, h).data;
-
-      const gap = Math.max(3, w < 520 ? 5 : opts.dotGap);
-      const cols = Math.ceil(w / gap);
-      const rows = Math.ceil(h / gap);
-      const tmp: number[] = [];
-
-      for (let gy = 0; gy < rows; gy++) {
-        for (let gx = 0; gx < cols; gx++) {
-          let sum = 0;
-          for (let sy = 0; sy < 3; sy++) {
-            for (let sx = 0; sx < 3; sx++) {
-              const x = Math.min(w - 1, Math.floor(gx * gap + ((sx + 0.5) * gap) / 3));
-              const y = Math.min(h - 1, Math.floor(gy * gap + ((sy + 0.5) * gap) / 3));
-              sum += img[(y * w + x) * 4 + 3];
-            }
-          }
-          const cov = sum / (9 * 255);
-          if (cov < 0.06) continue;
-          const hx = gx * gap + gap / 2;
-          const hy = gy * gap + gap / 2;
-          tmp.push(hx, hy, 0, 0, hx, hy, hwfRadius(cov, gap));
-        }
-      }
-      dots = new Float32Array(tmp);
-      count = tmp.length / 7;
-
-      grainTile = document.createElement('canvas');
-      grainTile.width = 256;
-      grainTile.height = 256;
-      const g = grainTile.getContext('2d');
-      if (g) {
-        const id = g.createImageData(256, 256);
-        for (let i = 0; i < id.data.length; i += 4) {
-          const v = Math.random() * 255;
-          id.data[i] = id.data[i + 1] = id.data[i + 2] = v;
-          id.data[i + 3] = Math.random() < 0.5 ? 0 : 255;
-        }
-        g.putImageData(id, 0, 0);
-      }
-      awake = true;
-    };
-
-    const draw = (now: number) => {
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = palette.background;
-      ctx.fillRect(0, 0, w, h);
-
-      const r = opts.interactive && !reduced ? Math.max(0, opts.radius) : 0;
-      const ringAge = ring.t < 0 ? 1e9 : now - ring.t;
-      const ringR = ringAge * 0.9;
-      let moving = false;
-
-      const { ink, warm, inkHex } = palette;
-
-      for (let i = 0; i < count; i++) {
-        const j = i * 7;
-        let x = dots[j];
-        let y = dots[j + 1];
-        let vx = dots[j + 2];
-        let vy = dots[j + 3];
-        const hx = dots[j + 4];
-        const hy = dots[j + 5];
-
-        if (!reduced) {
-          if (ringAge < 900) {
-            const dx = hx - ring.x;
-            const dy = hy - ring.y;
-            const d = Math.sqrt(dx * dx + dy * dy) + 0.001;
-            const band = 1 - Math.min(1, Math.abs(d - ringR) / 26);
-            if (band > 0) {
-              const f = band * 3.2 * (1 - ringAge / 900);
-              vx += (dx / d) * f;
-              vy += (dy / d) * f;
-            }
-          }
-          const s = hwfStep(x, y, vx, vy, hx, hy, px, py, r);
-          x = s[0];
-          y = s[1];
-          vx = s[2];
-          vy = s[3];
-          if (
-            Math.abs(vx) + Math.abs(vy) > 0.02 ||
-            Math.abs(x - hx) + Math.abs(y - hy) > 0.05
-          ) {
-            moving = true;
-          } else {
-            x = hx;
-            y = hy;
-            vx = 0;
-            vy = 0;
-          }
-          dots[j] = x;
-          dots[j + 1] = y;
-          dots[j + 2] = vx;
-          dots[j + 3] = vy;
-        }
-
-        const k = hwfWarmth(x, y, hx, hy, 28);
-        ctx.fillStyle =
-          k > 0.02
-            ? `rgb(${Math.round(ink[0] + (warm[0] - ink[0]) * k)},${Math.round(
-                ink[1] + (warm[1] - ink[1]) * k
-              )},${Math.round(ink[2] + (warm[2] - ink[2]) * k)})`
-            : inkHex;
-        ctx.beginPath();
-        ctx.arc(x, y, dots[j + 6], 0, 6.2832);
-        ctx.fill();
-      }
-
-      if (grainTile && opts.grain > 0) {
-        ctx.globalAlpha = Math.min(1, opts.grain) * 0.09;
-        ctx.globalCompositeOperation = 'overlay';
-        const pattern = ctx.createPattern(grainTile, 'repeat');
-        if (pattern) {
-          ctx.fillStyle = pattern;
-          ctx.fillRect(0, 0, w, h);
-        }
-        ctx.globalAlpha = 1;
-        ctx.globalCompositeOperation = 'source-over';
-      }
-
-      awake = moving || ringAge < 900 || px > -1e4;
-    };
-
-    const loop = (now: number) => {
-      raf = 0;
-      if (!visible) return;
-      draw(now);
-      if (awake) raf = window.requestAnimationFrame(loop);
-    };
-
-    const wake = () => {
-      awake = true;
-      if (!raf && visible) raf = window.requestAnimationFrame(loop);
-    };
-
-    const toLocal = (e: PointerEvent): [number, number] => {
-      const b = canvas.getBoundingClientRect();
-      return [e.clientX - b.left, e.clientY - b.top];
-    };
-
-    const onMove = (e: PointerEvent) => {
-      if (!opts.interactive) return;
-      const p = toLocal(e);
-      px = p[0];
-      py = p[1];
-      wake();
-    };
-
-    const onLeave = () => {
-      px = -1e5;
-      py = -1e5;
-      wake();
-    };
-
-    const onDown = (e: PointerEvent) => {
-      if (!opts.interactive || reduced) return;
-      if ((e.target as HTMLElement | null)?.closest('a,button')) return;
-      const p = toLocal(e);
-      ring = { x: p[0], y: p[1], t: performance.now() };
-      wake();
-    };
-
-    const themeObserver = new MutationObserver(() => {
-      palette = getPalette();
-      draw(performance.now());
-      wake();
-    });
-
-    themeObserver.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['class']
-    });
-
-    layout();
-    draw(performance.now());
-    wake();
-
-    root.addEventListener('pointermove', onMove);
-    root.addEventListener('pointerleave', onLeave);
-    root.addEventListener('pointerdown', onDown);
-
-    const ro = new ResizeObserver(() => {
-      layout();
-      wake();
-    });
-    ro.observe(root);
-
-    const io = new IntersectionObserver((entries) => {
-      visible = entries[0] ? entries[0].isIntersecting : true;
-      if (visible) wake();
-    });
-    io.observe(root);
-
-    let active = true;
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => {
-        if (!active) return;
-        layout();
-        wake();
-      });
-    }
-
-    return () => {
-      active = false;
-      window.cancelAnimationFrame(raf);
-      themeObserver.disconnect();
-      ro.disconnect();
-      io.disconnect();
-      root.removeEventListener('pointermove', onMove);
-      root.removeEventListener('pointerleave', onLeave);
-      root.removeEventListener('pointerdown', onDown);
-    };
-  }, []);
-
-  const linkClass =
-    'inline-block text-inherit no-underline opacity-75 hover:opacity-100 bg-gradient-to-r from-current to-current bg-[length:0%_1px] hover:bg-[length:100%_1px] bg-no-repeat bg-left-bottom transition-[opacity,background-size] duration-300 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-[3px] focus-visible:outline-current';
+  const currentYear = new Date().getFullYear();
 
   return (
-    <footer
-      ref={rootRef}
-      className="relative z-10 w-full h-[500px] sm:h-[560px] overflow-hidden isolate bg-[#f5f5f7] text-[#141414] dark:bg-[#0c0c0b] dark:text-[#e9e4da] border-t border-black/10 dark:border-white/10 antialiased select-none"
-    >
-      <canvas
-        ref={canvasRef}
-        aria-hidden="true"
-        className="absolute inset-0 w-full h-full block max-w-none"
-      />
-      <span className="sr-only">namss</span>
+    <div className="relative z-10 w-full px-3 sm:px-6">
+      <footer className="relative w-full max-w-6xl mx-auto flex flex-col items-center justify-center rounded-t-[2rem] md:rounded-t-[3rem] border-t border-black/10 dark:border-white/10 bg-[radial-gradient(35%_128px_at_50%_0%,rgba(17,17,17,0.06),transparent)] dark:bg-[radial-gradient(35%_128px_at_50%_0%,rgba(255,255,255,0.08),transparent)] px-6 pt-12 pb-28 sm:pb-32 lg:pt-16">
+        {/* Top subtle glowing hairline */}
+        <div
+          aria-hidden="true"
+          className="bg-[#111111]/20 dark:bg-white/25 absolute top-0 right-1/2 left-1/2 h-px w-1/3 -translate-x-1/2 -translate-y-1/2 rounded-full blur"
+        />
 
-      {/* Top Editorial Navigation Grid */}
-      <div className="relative z-10 grid grid-cols-2 md:grid-cols-[minmax(0,1.25fr)_repeat(3,minmax(0,1fr))] gap-x-6 gap-y-5 px-[clamp(20px,3.4vw,44px)] pt-[clamp(24px,3.4vw,42px)] font-mono text-[10.5px] tracking-[0.18em] uppercase leading-[1.75]">
-        <div className="col-span-2 md:col-span-1">
-          <strong className="block font-medium">{personalInfo.displayName}</strong>
-          <span className="opacity-45">
-            ©2026 · {personalInfo.location}
-          </span>
-        </div>
+        <div className="grid w-full gap-8 xl:grid-cols-3 xl:gap-8">
+          {/* Brand Column */}
+          <AnimatedContainer delay={0.1} className="space-y-4">
+            <div className="flex items-center gap-2.5 text-[#111111] dark:text-[#f5f5f7]">
+              <Frame className="size-7" strokeWidth={2.2} />
+              <span className="text-lg font-semibold tracking-tight">Namss</span>
+            </div>
+            <p className="text-xs text-[#86868B] dark:text-[#a1a1a6] max-w-xs leading-relaxed">
+              {personalInfo.primaryTagline} Based in {personalInfo.location}.
+            </p>
+            <p className="text-[#86868B] dark:text-[#a1a1a6] pt-2 text-xs">
+              © {currentYear} {personalInfo.displayName}. All rights reserved.
+            </p>
+          </AnimatedContainer>
 
-        <nav aria-label="Explore">
-          <h3 className="m-0 font-medium opacity-40">Explore</h3>
-          <ul className="list-none m-0 p-0">
-            <li>
-              <a href="#hero" className={linkClass}>
-                Home
-              </a>
-            </li>
-            <li>
-              <a href="#about" className={linkClass}>
-                About
-              </a>
-            </li>
-            <li>
-              <a href="#works" className={linkClass}>
-                Works
-              </a>
-            </li>
-          </ul>
-        </nav>
-
-        <nav aria-label="Background">
-          <h3 className="m-0 font-medium opacity-40">Background</h3>
-          <ul className="list-none m-0 p-0">
-            <li>
-              <a href="#expertise" className={linkClass}>
-                Expertise
-              </a>
-            </li>
-            <li>
-              <a href="#journey" className={linkClass}>
-                Journey
-              </a>
-            </li>
-            <li>
-              <a href="#education" className={linkClass}>
-                Education
-              </a>
-            </li>
-          </ul>
-        </nav>
-
-        <nav aria-label="Contact" className="col-span-2 md:col-span-1">
-          <h3 className="m-0 font-medium opacity-40">Contact</h3>
-          <ul className="list-none m-0 p-0">
-            {contactLinks.map((link) => (
-              <li key={link.label}>
-                <a
-                  href={link.href}
-                  target={link.isExternal ? '_blank' : undefined}
-                  rel={link.isExternal ? 'noopener noreferrer' : undefined}
-                  className={linkClass}
-                >
-                  {link.label === 'Email' ? 'anamullah.dev@gmail.com' : link.label}
-                </a>
-              </li>
+          {/* Links Columns */}
+          <div className="mt-6 grid grid-cols-2 gap-8 md:grid-cols-4 xl:col-span-2 xl:mt-0">
+            {footerColumns.map((col) => (
+              <AnimatedContainer key={col.title} delay={col.delay}>
+                <div className="mb-4 md:mb-0">
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-[#111111] dark:text-[#e5e5ea]">
+                    {col.title}
+                  </h3>
+                  <ul className="text-[#86868B] dark:text-[#a1a1a6] mt-4 space-y-2.5 text-sm">
+                    {col.links.map((link) => (
+                      <li key={link.label}>
+                        <a
+                          href={link.href}
+                          className="hover:text-[#111111] dark:hover:text-white inline-flex items-center transition-colors duration-200"
+                        >
+                          {link.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </AnimatedContainer>
             ))}
-          </ul>
-        </nav>
-      </div>
 
-      {/* Hairline Rule & Back to Top */}
-      <div className="relative z-10 flex justify-end items-center gap-4 mx-[clamp(20px,3.4vw,44px)] mt-[clamp(18px,2.6vw,30px)] pt-3 border-t border-black/15 dark:border-[#e9e4da]/15 font-mono text-[10.5px] tracking-[0.18em] uppercase">
-        <button
-          type="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className={`bg-transparent border-0 p-0 cursor-pointer font-mono text-[10.5px] tracking-[0.18em] uppercase ${linkClass}`}
-        >
-          Back to top ↑
-        </button>
-      </div>
-    </footer>
+            {/* Social Links Column */}
+            <AnimatedContainer delay={0.4}>
+              <div className="mb-4 md:mb-0">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#111111] dark:text-[#e5e5ea]">
+                  Social Links
+                </h3>
+                <ul className="text-[#86868B] dark:text-[#a1a1a6] mt-4 space-y-2.5 text-sm">
+                  {contactLinks.map((link) => (
+                    <li key={link.label}>
+                      <a
+                        href={link.href}
+                        target={link.isExternal ? '_blank' : undefined}
+                        rel={link.isExternal ? 'noopener noreferrer' : undefined}
+                        className="hover:text-[#111111] dark:hover:text-white inline-flex items-center transition-colors duration-200"
+                      >
+                        {renderSocialIcon(link.iconName)}
+                        <span>{link.label}</span>
+                        {link.isExternal && (
+                          <ArrowUpRight className="ms-1 size-3 opacity-60" />
+                        )}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </AnimatedContainer>
+          </div>
+        </div>
+      </footer>
+    </div>
   );
 };
