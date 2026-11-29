@@ -50,17 +50,17 @@ export const AboutSection: React.FC = () => {
           align="center"
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
           {/* Portrait Column (5 cols on desktop) */}
           <div
             style={{ perspective: 900 }}
-            className="lg:col-span-5 flex justify-center"
+            className="lg:col-span-5 flex justify-center lg:block"
           >
             <motion.div
               onMouseMove={handlePortraitMove}
               onMouseLeave={handlePortraitLeave}
               style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
-              className="group relative w-full max-w-sm aspect-[4/5] rounded-3xl overflow-hidden bg-[#F5F5F7] dark:bg-[#1D1D1F] border border-[#E5E5EA] dark:border-[#333336] shadow-xl"
+              className="group relative w-full max-w-sm aspect-[4/5] lg:max-w-none lg:aspect-auto lg:h-full rounded-3xl overflow-hidden bg-[#F5F5F7] dark:bg-[#1D1D1F] border border-[#E5E5EA] dark:border-[#333336] shadow-xl"
             >
               {/* Interactive light sheen */}
               <motion.div
@@ -82,7 +82,7 @@ export const AboutSection: React.FC = () => {
                     fetchPriority="high"
                     onLoad={() => setImageLoaded(true)}
                     onError={() => setImageError(true)}
-                    className={`w-full h-full object-cover grayscale contrast-110 hover:grayscale-0 transition-all duration-700 ease-out ${
+                    className={`w-full h-full object-cover object-top grayscale contrast-110 hover:grayscale-0 transition-all duration-700 ease-out ${
                       imageLoaded ? 'opacity-100' : 'opacity-0'
                     }`}
                   />
