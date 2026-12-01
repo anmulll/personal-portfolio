@@ -41,6 +41,7 @@ export interface CertificationItem {
   year: string;
   credentialId?: string;
   url?: string;
+  image?: string;
 }
 
 export interface ContactLink {
@@ -314,47 +315,55 @@ export const certifications: CertificationItem[] = [
     title: "Cyber Threat Management",
     issuer: "Cisco Networking Academy",
     year: "2026",
-    url: "https://www.credly.com/earner/earned/badge/d75cc47f-467e-4286-a631-14f0be2ec2fa"
+    url: "https://www.credly.com/earner/earned/badge/d75cc47f-467e-4286-a631-14f0be2ec2fa",
+    image: "/images/certificates/cyber-threat-management.jpg"
   },
   {
     title: "Digital Safety and Security Awareness",
     issuer: "Cisco Networking Academy",
     year: "2026",
-    url: "https://www.credly.com/earner/earned/badge/fff73f5c-94c4-4acd-b94e-542df937667d"
+    url: "https://www.credly.com/earner/earned/badge/fff73f5c-94c4-4acd-b94e-542df937667d",
+    image: "/images/certificates/digital-safety-security.jpg"
   },
   {
     title: "Belajar Dasar Pemrograman JavaScript",
     issuer: "Dicoding Indonesia",
     year: "2025",
     credentialId: "53XED0O39PRN",
-    url: "https://www.dicoding.com/certificates/53XED0O39PRN"
+    url: "https://www.dicoding.com/certificates/53XED0O39PRN",
+    image: "/images/certificates/dicoding-javascript.jpg"
   },
   {
     title: "Belajar Dasar Pemrograman Web",
     issuer: "Dicoding Indonesia",
     year: "2025",
     credentialId: "KEXL73Q9WXG2",
-    url: "https://www.dicoding.com/certificates/KEXL73Q9WXG2"
+    url: "https://www.dicoding.com/certificates/KEXL73Q9WXG2",
+    image: "/images/certificates/dicoding-web.jpg"
   },
   {
     title: "Mastering Adobe Photoshop",
     issuer: "Rubrik Grafis",
-    year: "2025"
+    year: "2025",
+    image: "/images/certificates/mastering-photoshop.jpg"
   },
   {
     title: "Digital Imaging with Adobe Photoshop",
     issuer: "Rubrik Grafis",
-    year: "2025"
+    year: "2025",
+    image: "/images/certificates/digital-imaging-photoshop.jpg"
   },
   {
     title: "Fullstack Web Development Class",
     issuer: "PT. Rupa Raya Indonesia",
-    year: "2025"
+    year: "2025",
+    image: "/images/certificates/fullstack-web-dev.jpg"
   },
   {
     title: "UI/UX Design Class",
     issuer: "PT. Rupa Raya Indonesia",
-    year: "2024"
+    year: "2024",
+    image: "/images/certificates/ui-ux-design.jpg"
   }
 ];
 

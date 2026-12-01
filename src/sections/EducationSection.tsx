@@ -1,11 +1,18 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { SectionHeader } from '../components/SectionHeader';
 import { CertBadge } from '../components/CertBadge';
+import { CertModal } from '../components/CertModal';
 import { AnimatedSection } from '../components/AnimatedSection';
-import { educationHistory, certifications } from '../data/portfolio';
+import {
+  educationHistory,
+  certifications,
+  type CertificationItem
+} from '../data/portfolio';
 import { GraduationCap } from 'lucide-react';
 
 export const EducationSection: React.FC = () => {
+  const [selectedCert, setSelectedCert] = useState<CertificationItem | null>(null);
+
   return (
     <AnimatedSection
       id="education"
@@ -67,12 +74,14 @@ export const EducationSection: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               {certifications.map((cert, idx) => (
-                <CertBadge key={idx} cert={cert} />
+                <CertBadge key={idx} cert={cert} onSelect={setSelectedCert} />
               ))}
             </div>
           </div>
         </div>
       </div>
+
+      <CertModal cert={selectedCert} onClose={() => setSelectedCert(null)} />
     </AnimatedSection>
   );
 };
