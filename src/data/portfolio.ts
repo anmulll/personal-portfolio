@@ -10,6 +10,7 @@ export interface Project {
   description: string;
   process?: string[];
   highlights: string[];
+  liveUrl?: string;
 }
 
 export interface ExpertiseItem {
@@ -116,6 +117,7 @@ export const projects: Project[] = [
     ],
     description:
       "Engineered a fullstack e-commerce platform for new and inspected second-hand Apple devices using a Layered Laravel MVC + Domain Service architecture with atomic checkout and Seller analytics.",
+    liveUrl: "https://istore.namss.my.id",
     highlights: [
       "Built a 9-table (114-column) MySQL 8.4 schema with Role-Based Access Control (Buyer/Seller via Middleware & Policies) and a persistent shopping cart",
       "Implemented atomic two-phase checkout with database row locking, idempotent stock restoration, and DOKU Checkout Sandbox featuring HMAC-SHA256 webhook verification, server-side status inquiry, and real-time polling",

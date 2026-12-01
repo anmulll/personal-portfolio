@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { X, Calendar, Building2, Tag } from 'lucide-react';
+import { X, Calendar, Building2, Tag, ExternalLink } from 'lucide-react';
 import type { Project } from '../data/portfolio';
 
 interface ProjectModalProps {
@@ -163,13 +163,30 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             </div>
 
             {/* Footer */}
-            <div className="pt-4 border-t border-[#E5E5EA] dark:border-[#333336] flex justify-end">
+            <div className="pt-4 border-t border-[#E5E5EA] dark:border-[#333336] flex flex-wrap items-center justify-end gap-2.5">
+              {project.liveUrl && (
+                <motion.a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-xs sm:text-sm font-medium bg-[#111111] text-white dark:bg-[#f5f5f7] dark:text-[#111111] hover:opacity-90 transition-opacity"
+                >
+                  <span>Visit Live Site</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </motion.a>
+              )}
               <motion.button
                 type="button"
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
                 onClick={onClose}
-                className="px-5 py-2 rounded-full text-xs sm:text-sm font-medium bg-[#111111] text-white dark:bg-[#f5f5f7] dark:text-[#111111] hover:opacity-90 transition-opacity"
+                className={`px-5 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors ${
+                  project.liveUrl
+                    ? 'bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[#111111] dark:text-[#f5f5f7] hover:bg-[#E5E5EA] dark:hover:bg-[#333336]'
+                    : 'bg-[#111111] text-white dark:bg-[#f5f5f7] dark:text-[#111111] hover:opacity-90'
+                }`}
               >
                 Close Details
               </motion.button>

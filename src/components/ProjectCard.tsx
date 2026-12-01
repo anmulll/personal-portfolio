@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, useMotionTemplate, useMotionValue } from 'motion/react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ExternalLink } from 'lucide-react';
 import type { Project } from '../data/portfolio';
 
 interface ProjectCardProps {
@@ -94,11 +94,25 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenModal }
         </div>
 
         {/* Footer CTA */}
-        <div className="flex items-center justify-between pt-4 border-t border-[#E5E5EA]/60 dark:border-[#333336]/60">
-          <span className="text-xs font-medium text-[#111111] dark:text-[#f5f5f7] group-hover:underline">
-            View Project Details
-          </span>
-          <div className="w-8 h-8 rounded-full flex items-center justify-center bg-[#F5F5F7] dark:bg-[#2C2C2E] group-hover:bg-[#111111] group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-[#111111] transition-all duration-200">
+        <div className="flex items-center justify-between gap-2 pt-4 border-t border-[#E5E5EA]/60 dark:border-[#333336]/60">
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <span className="text-xs font-medium text-[#111111] dark:text-[#f5f5f7] group-hover:underline">
+              View Project Details
+            </span>
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#111111] text-white dark:bg-[#f5f5f7] dark:text-[#111111] hover:opacity-85 transition-opacity"
+              >
+                <ExternalLink className="w-3 h-3" />
+                <span>Live Site</span>
+              </a>
+            )}
+          </div>
+          <div className="w-8 h-8 rounded-full shrink-0 flex items-center justify-center bg-[#F5F5F7] dark:bg-[#2C2C2E] group-hover:bg-[#111111] group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-[#111111] transition-all duration-200">
             <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </div>
         </div>
