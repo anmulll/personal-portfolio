@@ -37,7 +37,7 @@ const renderContactIcon = (iconName: string) => {
   }
 };
 
-const EMAIL_ADDRESS = 'anamullah.dev@gmail.com';
+const EMAIL_ADDRESS = personalInfo.email;
 
 export const ContactSection: React.FC = () => {
   const [copied, setCopied] = useState(false);

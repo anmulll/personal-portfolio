@@ -11,7 +11,7 @@ import {
   Compass,
   X
 } from 'lucide-react';
-import { projects, type Project } from '../data/portfolio';
+import { personalInfo, projects, type Project } from '../data/portfolio';
 import { useTheme } from '../hooks/useTheme';
 
 interface CommandPaletteProps {
@@ -93,11 +93,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       {
         id: 'action-copy-email',
         label: copied ? 'Email Copied!' : 'Copy Email Address',
-        subtitle: 'anamullah.dev@gmail.com',
+        subtitle: personalInfo.email,
         group: 'Actions',
         icon: copied ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />,
         action: () => {
-          navigator.clipboard?.writeText('anamullah.dev@gmail.com');
+          navigator.clipboard?.writeText(personalInfo.email);
           setCopied(true);
           window.setTimeout(() => {
             setCopied(false);

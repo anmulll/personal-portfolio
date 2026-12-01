@@ -10,8 +10,8 @@ interface FilterBarProps {
 
 const filters: { key: CategoryFilter; label: string }[] = [
   { key: 'all', label: 'All Projects' },
+  { key: 'web-dev', label: 'Web & Mobile Dev' },
   { key: 'ui-ux', label: 'UI/UX Design' },
-  { key: 'web-dev', label: 'Web Development' },
   { key: 'design', label: 'Visual Design' }
 ];
 

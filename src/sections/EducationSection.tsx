@@ -33,9 +33,16 @@ export const EducationSection: React.FC = () => {
                   key={idx}
                   className="p-6 rounded-2xl bg-white dark:bg-[#1D1D1F] border border-[#E5E5EA] dark:border-[#333336] shadow-sm"
                 >
-                  <span className="text-xs font-mono font-medium text-[#86868B] dark:text-[#a1a1a6] block mb-1">
-                    {edu.period}
-                  </span>
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+                    <span className="text-xs font-mono font-medium text-[#86868B] dark:text-[#a1a1a6]">
+                      {edu.period}
+                    </span>
+                    {edu.gpa && (
+                      <span className="px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-[#F5F5F7] dark:bg-[#2C2C2E] text-[#111111] dark:text-[#f5f5f7]">
+                        {edu.gpa}
+                      </span>
+                    )}
+                  </div>
                   <h4 className="text-base sm:text-lg font-semibold text-[#111111] dark:text-[#f5f5f7] tracking-tight">
                     {edu.degree}
                   </h4>
