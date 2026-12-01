@@ -22,19 +22,29 @@ export const CertBadge: React.FC<CertBadgeProps> = ({ cert, onSelect }) => {
     >
       {/* Certificate Image Thumbnail */}
       {cert.image && !imgError && (
-        <div className="relative w-full aspect-[16/10] bg-[#F5F5F7] dark:bg-[#141416] overflow-hidden border-b border-[#E5E5EA]/70 dark:border-[#2C2C2E]">
+        <div
+          className={`relative w-full aspect-[16/10] overflow-hidden border-b border-[#E5E5EA]/70 dark:border-[#2C2C2E] ${
+            cert.displayMode === 'badge'
+              ? 'bg-[#F5F5F7] dark:bg-[#111113] flex items-center justify-center p-4 bg-[radial-gradient(circle_at_center,rgba(17,17,17,0.04),transparent_70%)] dark:bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.06),transparent_70%)]'
+              : 'bg-[#F5F5F7] dark:bg-[#141416]'
+          }`}
+        >
           <img
             src={cert.image}
-            alt={`${cert.title} certificate`}
+            alt={`${cert.title} ${cert.displayMode === 'badge' ? 'badge' : 'certificate'}`}
             loading="lazy"
             decoding="async"
             onError={() => setImgError(true)}
-            className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+            className={
+              cert.displayMode === 'badge'
+                ? 'h-full w-auto max-w-full object-contain rounded-lg drop-shadow-md transition-transform duration-500 ease-out group-hover:scale-110'
+                : 'w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105'
+            }
           />
           <div className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors duration-300 flex items-center justify-center">
             <span className="opacity-0 group-hover:opacity-100 scale-90 group-hover:scale-100 transition-all duration-200 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/75 text-white text-[11px] font-medium backdrop-blur-md">
               <ZoomIn className="w-3.5 h-3.5" />
-              View Certificate
+              {cert.displayMode === 'badge' ? 'View Badge' : 'View Certificate'}
             </span>
           </div>
         </div>

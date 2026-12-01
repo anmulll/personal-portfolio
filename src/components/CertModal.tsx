@@ -91,14 +91,18 @@ export const CertModal: React.FC<CertModalProps> = ({ cert, onClose }) => {
               </button>
             </div>
 
-            {/* Full Certificate Image */}
+            {/* Full Certificate / Badge Image */}
             <div className="p-4 sm:p-6 bg-[#F5F5F7]/70 dark:bg-[#111113] flex items-center justify-center">
               {cert.image && !imgError ? (
                 <img
                   src={cert.image}
-                  alt={`${cert.title} certificate`}
+                  alt={`${cert.title} ${cert.displayMode === 'badge' ? 'badge' : 'certificate'}`}
                   onError={() => setFailedSrc(cert.image ?? null)}
-                  className="w-full max-h-[65vh] object-contain rounded-xl border border-[#E5E5EA] dark:border-[#2C2C2E] shadow-md bg-white dark:bg-[#1D1D1F]"
+                  className={
+                    cert.displayMode === 'badge'
+                      ? 'max-h-[340px] w-auto max-w-full object-contain rounded-2xl shadow-lg my-4'
+                      : 'w-full max-h-[65vh] object-contain rounded-xl border border-[#E5E5EA] dark:border-[#2C2C2E] shadow-md bg-white dark:bg-[#1D1D1F]'
+                  }
                 />
               ) : (
                 <div className="w-full py-14 px-6 rounded-xl border border-dashed border-[#D1D1D6] dark:border-[#333336] flex flex-col items-center justify-center text-center text-[#86868B] dark:text-[#a1a1a6]">

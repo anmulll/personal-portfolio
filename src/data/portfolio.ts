@@ -42,6 +42,7 @@ export interface CertificationItem {
   credentialId?: string;
   url?: string;
   image?: string;
+  displayMode?: 'certificate' | 'badge';
 }
 
 export interface ContactLink {
@@ -316,14 +317,16 @@ export const certifications: CertificationItem[] = [
     issuer: "Cisco Networking Academy",
     year: "2026",
     url: "https://www.credly.com/earner/earned/badge/d75cc47f-467e-4286-a631-14f0be2ec2fa",
-    image: "/images/certificates/cyber-threat-management.jpg"
+    image: "/images/certificates/cyber-threat-management.jpg",
+    displayMode: "badge"
   },
   {
     title: "Digital Safety and Security Awareness",
     issuer: "Cisco Networking Academy",
     year: "2026",
     url: "https://www.credly.com/earner/earned/badge/fff73f5c-94c4-4acd-b94e-542df937667d",
-    image: "/images/certificates/digital-safety-security.jpg"
+    image: "/images/certificates/digital-safety-security.jpg",
+    displayMode: "badge"
   },
   {
     title: "Belajar Dasar Pemrograman JavaScript",
