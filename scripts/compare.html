@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before / After</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: flex; flex-direction: column; background: #2a2b2e; color: #f2f2f3; font: 14px/1.4 system-ui, sans-serif; }
+  header { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 10px 16px; align-items: center; }
+  fieldset { display: flex; gap: 4px; margin: 0; padding: 0; border: 0; }
+  label { cursor: pointer; }
+  label span { display: block; padding: 5px 12px; border-radius: 6px; background: #3a3b40; }
+  input[type=radio] { position: absolute; opacity: 0; }
+  input:checked + span { background: #f2f2f3; color: #1b1c1e; }
+  input:focus-visible + span { outline: 2px solid #8ab4ff; outline-offset: 2px; }
+  main { flex: 1; min-height: 0; display: flex; gap: 12px; padding: 0 16px 16px; }
+  figure { flex: 1; min-width: 0; margin: 0; display: flex; flex-direction: column; }
+  figure[hidden] { display: none; }
+  figcaption { padding: 0 0 6px; }
+  figcaption a { color: #b9bac0; margin-left: 8px; }
+  .stage { flex: 1; min-height: 0; position: relative; overflow: hidden; }
+  iframe { position: absolute; top: 0; left: 50%; border: 0; transform-origin: 0 0; background: #111; }
+</style>
+</head>
+<body>
+<header>
+  <fieldset aria-label="Tampilan">
+    <label><input type="radio" name="view" value="both" checked><span>Berdampingan</span></label>
+    <label><input type="radio" name="view" value="before"><span>Before</span></label>
+    <label><input type="radio" name="view" value="after"><span>After</span></label>
+  </fieldset>
+  <fieldset aria-label="Ukuran">
+    <label><input type="radio" name="size" value="desktop" checked><span>Desktop</span></label>
+    <label><input type="radio" name="size" value="phone"><span>HP</span></label>
+  </fieldset>
+  <fieldset aria-label="Tema">
+    <label><input type="radio" name="theme" value="dark" checked><span>Gelap</span></label>
+    <label><input type="radio" name="theme" value="light"><span>Terang</span></label>
+  </fieldset>
+  <label><input type="checkbox" id="sync" checked> Scroll sinkron</label>
+</header>
+<main>
+  <figure id="before"><figcaption>Before (versi live)<a href="http://localhost:4171" target="_blank">Buka penuh</a></figcaption><div class="stage"><iframe title="Before"></iframe></div></figure>
+  <figure id="after"><figcaption>After (redesain)<a href="http://localhost:4172" target="_blank">Buka penuh</a></figcaption><div class="stage"><iframe title="After"></iframe></div></figure>
+</main>
+<script>
+  const urls = { before: 'http://localhost:4171/', after: 'http://localhost:4172/' };
+  const frames = Object.fromEntries(Object.keys(urls).map((k) => [k, document.querySelector(`#${k} iframe`)]));
+  const value = (name) => document.querySelector(`input[name=${name}]:checked`).value;
+  const post = (frame, message) => frame.contentWindow.postMessage({ compare: true, ...message }, '*');
+  const sync = document.getElementById('sync');
+  let last = null;
+
+  function fit() {
+    const view = value('view');
+    for (const key in frames) document.getElementById(key).hidden = view !== 'both' && view !== key;
+    for (const frame of Object.values(frames)) {
+      const { clientWidth: w, clientHeight: h } = frame.parentElement;
+      if (!w) continue;
+      const phone = value('size') === 'phone';
+      const width = phone ? 390 : 1440;
+      const scale = phone ? Math.min(1, h / 844, w / width) : w / width;
+      const height = phone ? 844 : Math.min(900, h / scale);
+      frame.style.width = width + 'px';
+      frame.style.height = height + 'px';
+      frame.style.transform = `scale(${scale}) translateX(-50%)`;
+    }
+  }
+  function load() {
+    for (const key in frames) frames[key].src = urls[key] + '?theme=' + value('theme');
+  }
+
+  addEventListener('message', ({ data, source }) => {
+    if (!data?.compare) return;
+    const from = Object.values(frames).find((f) => f.contentWindow === source);
+    const other = Object.values(frames).find((f) => f !== from);
+    if (!from) return;
+    if (data.type === 'ready') { if (last) post(from, last); return; }
+    if (data.type === 'scroll') last = data;
+    if (sync.checked) post(other, data.type === 'lead' ? { type: 'follow' } : data);
+  });
+  addEventListener('resize', fit);
+  document.querySelectorAll('input[name=view], input[name=size]').forEach((i) => i.addEventListener('change', fit));
+  document.querySelectorAll('input[name=theme]').forEach((i) => i.addEventListener('change', load));
+  fit();
+  load();
+</script>
+</body>
+</html>
